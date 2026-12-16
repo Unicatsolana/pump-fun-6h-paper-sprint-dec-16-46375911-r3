@@ -140,3 +140,46 @@ guardrail risk is drawdown in a bad-ordering window (2 of 13), far
 thinner than e2's 8 of 13. Concentration remains: 3 coins made 46%
 of dev gains, ex-top-3 dev is +42.94 — broader than e2's 52% / +22.77,
 still runner-dependent, as every paid shape on this template is.
+
+## Revision: seed floor 2.5 -> 2.4 (plateau centre)
+
+The shipped 2.5 floor was re-measured against its neighbours on the
+same kit sim (dev mean over 4 failed-tx keys; thirteen rolling 6h
+windows, key 11) after the first build:
+
+| Seed floor | Pass | Roll med | Roll q3 | Worst | Dev sim |
+|---|---|---|---|---|---|
+| 2.10 | 11/13 | +2.20 | +5.25 | -3.29 | +85.08 |
+| 2.20 | 11/13 | +2.88 | +5.04 | -3.29 | +85.08 |
+| 2.25 | 11/13 | +2.88 | +4.94 | -3.29 | +78.68 |
+| 2.30 | 11/13 | +2.88 | +4.98 | -3.29 | +85.02 |
+| 2.35 | 11/13 | +2.88 | +5.02 | -3.29 | +85.05 |
+| **2.40 shipped** | **11/13** | **+2.86** | **+4.85** | **-3.29** | **+85.06** |
+| 2.45 | 11/13 | +2.84 | +4.85 | -3.29 | +85.05 |
+| 2.48 | 11/13 | +2.82 | +4.16 | -3.29 | +85.04 |
+| 2.50 (first build) | 11/13 | +2.81 | +4.16 | -3.29 | +85.04 |
+| 2.55 | 11/13 | +1.56 | +3.79 | -3.29 | +78.40 |
+| 2.60 | 11/13 | +1.56 | +4.40 | -3.29 | +78.41 |
+
+2.5 sat at the upper edge of a 2.30–2.48 plateau, 0.05 from a cliff
+at 2.55 where dev sim drops 6.6 SOL and the rolling median drops to
++1.56; there is a matching hole at 2.25. 2.4 is the plateau centre:
+same dev, margin on both sides. Across rolling keys 11/22/33/44 the
+median at 2.4 is +2.86/+2.69/+2.26/+2.45 against +2.81/+2.64/+2.25/
++2.06 at 2.5, q3 +4.85/+5.04/+3.76/+4.79 against +4.16/+4.28/+3.92/
++3.80, pass 11/11/10/10 both, and the 8-key dev mean is +77.44
+(worst key +53.84, ex-top-3 +37.91, DD 0.238) against +77.41
+(+53.83, +37.90, 0.238). The floor is pinned in `main.ts` so a later
+edit to the strategy defaults cannot move it back onto the edge.
+
+Official grade-local re-run at 2.4 (kit CLI, process driver):
+net PnL **85.482581977 SOL**, identical to the 2.5 build down to the
+action log (`action_log_sha256
+34bf7e41d8fc19e743d3e0b9467fabc1fba168db58fc21a0e2cff75accb0c42a`):
+the floor does not bind on the official dev tape, so the dev number
+is unchanged, +0.84 SOL over the +84.64 paid-10 cutoff. 2,707 fills
+over 110 coins, 113 round trips, max drawdown 0.187055595,
+guardrails met, L1 regrade reproduced byte for byte. What the
+revision buys is the final-window side: rolling median +2.81 ->
++2.86, q3 +4.16 -> +4.85, and distance from the 2.55 cliff. It does
+not buy dev margin, and the cutoff can still move.

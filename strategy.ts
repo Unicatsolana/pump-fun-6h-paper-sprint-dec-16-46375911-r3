@@ -27,10 +27,12 @@
 // as equity grows 15 -> 30 SOL, capped at 0.6x the coin's real
 // reserve so a target never outruns what the curve can pay.
 // Banks take 40% at 1.5x/2x/3x/5x/8x marks; skim recycles 20%
-// above a 1.8x mark. Seed floor is 2.5 SOL and the breadth/
-// guardrail flow gate is 1 SOL decayed: on this tape those two
-// settings, on top of the lane structure, are what closed the
-// dev gap to the +84.64 SOL paid-10 cutoff (see TEST_RESULTS).
+// above a 1.8x mark. Seed floor is 2.4 SOL, the centre of the
+// measured 2.30-2.48 plateau (2.5 shipped first, at the edge,
+// 0.05 from a cliff at 2.55), and the breadth/guardrail flow
+// gate is 1 SOL decayed: on this tape those two settings, on
+// top of the lane structure, are what closed the dev gap to
+// the +84.64 SOL paid-10 cutoff (see TEST_RESULTS).
 //
 // Harness terms: 10 SOL paper capital, at most 5 open
 // positions, buys capped at 1% of real reserve per batch,
@@ -80,7 +82,7 @@ export const DEFAULT_PARAMS: Params = {
   flowMin: 0.8, flowHalfLife: 250, maxAge: 3000,
   dipMin: 0.85, dipMax: 0.92, ret200Min: 1.2,
   maxPositions: 5, reentryCooldown: 400, cooldownWin: 400,
-  seedFrac: 0.25, seedFloor: 2.5,
+  seedFrac: 0.25, seedFloor: 2.4,
   tierMarks: [1.4, 2.0, 3.0, 4.5], tierFracs: [0.12, 0.35, 0.9, 1.8],
   addMaxMult: 1.4, addFlowMin: 2, addDipMax: 0.7,
   cashReserveFrac: 0.03, reserveCapMult: 0.6,
